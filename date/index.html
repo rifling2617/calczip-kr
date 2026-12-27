@@ -26,7 +26,7 @@
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; max-width: 480px; }
     .field { margin-bottom: 20px; }
     label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
-    input[type="date"] { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--text); background: #fafaf8; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    input[type="date"] { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--text); background: var(--input-bg); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
     input[type="date"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: var(--surface); }
     .calc-btn { width: 100%; margin-top: 8px; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.1s; }
     .calc-btn:hover { background: var(--accent-dark); }
@@ -165,7 +165,7 @@
       const koreanAge = today.getFullYear() - birth.getFullYear() + 1;
       const nextBday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
       if (nextBday <= today) nextBday.setFullYear(today.getFullYear() + 1);
-      const daysToNext = Math.floor((nextBday - today) / (1000*60*60*24));
+      const daysToNext = Math.ceil((nextBday - today) / (1000*60*60*24));
       document.getElementById('r-age').textContent = age + '세';
       document.getElementById('r-korean-age').textContent = koreanAge + '세';
       document.getElementById('r-next-bday').textContent = daysToNext + '일';

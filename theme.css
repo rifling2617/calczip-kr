@@ -18,6 +18,7 @@
   --red: #dc2626;
   --red-light: #fef2f2;
   --tag-bg: #f0ede6;
+  --input-bg: #fafaf8;
   --shadow: rgba(0, 0, 0, 0.06);
 }
 
@@ -36,6 +37,7 @@ html[data-theme="dark"] {
   --red: #f87171;
   --red-light: #2a1010;
   --tag-bg: #252525;
+  --input-bg: #222222;
   --shadow: rgba(0, 0, 0, 0.3);
 }
 

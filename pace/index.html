@@ -17,11 +17,11 @@ h1{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-.8px;margin-bo
 .row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .row label{font-size:13px;font-weight:500;width:80px;flex-shrink:0}
 .time-inputs{display:flex;gap:6px;align-items:center;flex:1}
-.time-inputs input{width:56px;padding:9px 8px;border:1px solid var(--border);border-radius:8px;font-family:'DM Mono',monospace;font-size:15px;text-align:center;color:var(--text);background:#fafaf8;outline:none;-moz-appearance:textfield}
+.time-inputs input{width:56px;padding:9px 8px;border:1px solid var(--border);border-radius:8px;font-family:'DM Mono',monospace;font-size:15px;text-align:center;color:var(--text);background:var(--input-bg);outline:none;-moz-appearance:textfield}
 .time-inputs input::-webkit-outer-spin-button,.time-inputs input::-webkit-inner-spin-button{-webkit-appearance:none}
 .time-inputs input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .time-inputs span{font-size:12px;color:var(--text-muted)}
-.num-input{flex:1;min-width:80px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Mono',monospace;font-size:15px;color:var(--text);background:#fafaf8;outline:none;-moz-appearance:textfield}
+.num-input{flex:1;min-width:80px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Mono',monospace;font-size:15px;color:var(--text);background:var(--input-bg);outline:none;-moz-appearance:textfield}
 .num-input::-webkit-outer-spin-button,.num-input::-webkit-inner-spin-button{-webkit-appearance:none}
 .num-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .unit{font-size:13px;color:var(--text-muted)}
@@ -117,8 +117,9 @@ h1{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-.8px;margin-bo
 </main>
 <script>
 function toSec(h,m,s){return (parseInt(h)||0)*3600+(parseInt(m)||0)*60+(parseInt(s)||0);}
-function fmtTime(totalSec){
-  const h=Math.floor(totalSec/3600), m=Math.floor((totalSec%3600)/60), s=Math.round(totalSec%60);
+function fmtTime(sec){
+  const totalSec=Math.round(sec);
+  const h=Math.floor(totalSec/3600), m=Math.floor((totalSec%3600)/60), s=totalSec%60;
   return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
 }
 function calcPace(){
@@ -126,9 +127,8 @@ function calcPace(){
   const totalSec=toSec(document.getElementById('p1h').value,document.getElementById('p1m').value,document.getElementById('p1s').value);
   if(!dist||!totalSec){alert('거리와 시간을 입력해주세요.');return;}
   const paceSecPerKm=totalSec/dist;
-  const pm=Math.floor(paceSecPerKm/60), ps=Math.round(paceSecPerKm%60);
   const speedKmh=(dist/(totalSec/3600)).toFixed(2);
-  document.getElementById('r-pace').textContent=`${pm}:${String(ps).padStart(2,'0')}`;
+  document.getElementById('r-pace').textContent=fmtTime(paceSecPerKm);
   document.getElementById('r-speed').textContent=speedKmh+' km/h';
   document.getElementById('r-5k').textContent=fmtTime(paceSecPerKm*5);
   document.getElementById('r-10k').textContent=fmtTime(paceSecPerKm*10);

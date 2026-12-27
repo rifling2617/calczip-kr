@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>최저시급 계산기 — CalcZip.kr</title>
-  <meta name="description" content="2024년 최저시급 9,860원 기준으로 일급, 주급, 월급을 계산해보세요." />  <style>
+  <meta name="description" content="2027년 최저시급 10,700원 기준으로 일급, 주급, 월급을 계산해보세요." />  <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 100; }
@@ -25,7 +25,7 @@
     .field { margin-bottom: 20px; }
     label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
     .input-wrap { position: relative; }
-    input[type="number"] { width: 100%; padding: 10px 52px 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); background: #fafaf8; outline: none; -moz-appearance: textfield; transition: border-color 0.15s, box-shadow 0.15s; }
+    input[type="number"] { width: 100%; padding: 10px 52px 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); background: var(--input-bg); outline: none; -moz-appearance: textfield; transition: border-color 0.15s, box-shadow 0.15s; }
     input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; }
     input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: var(--surface); }
     .input-unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-muted); pointer-events: none; }
@@ -52,7 +52,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CalcZip.kr" />
   <meta property="og:title" content="최저시급 계산기 — CalcZip.kr" />
-  <meta property="og:description" content="2024년 최저시급 9,860원 기준 일급·주급·월급과 주휴수당을 계산해요." />
+  <meta property="og:description" content="2027년 최저시급 10,700원 기준 일급·주급·월급과 주휴수당을 계산해요." />
   <meta property="og:url" content="https://calczip.kr/minwage/" />
   <meta property="og:image" content="https://calczip.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -61,7 +61,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="최저시급 계산기 — CalcZip.kr" />
-  <meta name="twitter:description" content="2024년 최저시급 9,860원 기준 일급·주급·월급과 주휴수당을 계산해요." />
+  <meta name="twitter:description" content="2027년 최저시급 10,700원 기준 일급·주급·월급과 주휴수당을 계산해요." />
   <meta name="twitter:image" content="https://calczip.kr/og-image.png" />
   <script src="/theme.js"></script>
   <script src="/footer.js"></script>
@@ -77,15 +77,15 @@
   <main>
     <p class="page-label">Finance · Wage</p>
     <h1>최저시급 계산기</h1>
-    <p class="page-sub">2024년 최저시급 9,860원 기준 · 일급 · 주급 · 월급 계산</p>
+    <p class="page-sub">2027년 최저시급 10,700원 기준 · 일급 · 주급 · 월급 계산</p>
     <div class="layout">
       <div class="card">
         <div class="card-title">입력</div>
-        <div class="badge">2024 최저시급 9,860원</div>
+        <div class="badge">2027 최저시급 10,700원</div>
         <div class="field">
           <label>시급 <span style="font-size:11px;color:var(--text-muted);font-weight:300;">비워두면 최저시급 적용</span></label>
           <div class="input-wrap">
-            <input type="number" id="hourly" placeholder="9860" />
+            <input type="number" id="hourly" placeholder="10700" />
             <span class="input-unit">원</span>
           </div>
         </div>
@@ -128,7 +128,7 @@
             <span class="r-value" id="r-monthly2">—</span>
           </div>
           <div class="info-box">
-            ⚠️ 주 15시간 이상 근무 시 주휴수당이 포함돼요. 실제 급여는 4대보험 공제 전 금액이에요.
+            ⚠️ 주 15시간 이상 근무 시 주휴수당이 포함돼요. 4대보험과 세금을 빼기 전 금액이고, 연장근로 등 가산수당은 포함하지 않아요.
           </div>
           <div class="share-row">
             <button class="share-btn" onclick="resetAll()">↺ 다시 계산</button>
@@ -140,15 +140,17 @@
   <script>
     function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
     function calculate() {
-      const hourly = parseFloat(document.getElementById('hourly').value) || 9860;
+      const hourly = parseFloat(document.getElementById('hourly').value) || 10700;
       const hoursDay = parseFloat(document.getElementById('hours-day').value) || 8;
       const daysWeek = parseFloat(document.getElementById('days-week').value) || 5;
       const dailyPay = hourly * hoursDay;
       const weeklyHours = hoursDay * daysWeek;
-      // 주휴수당: 주 15시간 이상이면 1일치 추가
-      const weeklyHoliday = weeklyHours >= 15 ? hourly * (weeklyHours / 40) * 8 : 0;
+      // 주휴수당: 주 15시간 이상이면 근무시간에 비례해 추가 (주 40시간, 8시간분이 상한)
+      const holidayHours = weeklyHours >= 15 ? Math.min(weeklyHours, 40) / 40 * 8 : 0;
+      const weeklyHoliday = hourly * holidayHours;
       const weeklyPay = dailyPay * daysWeek + weeklyHoliday;
-      const monthlyPay = weeklyPay * (365 / 7 / 12);
+      // 월 환산 기준시간은 시간 단위로 반올림 (주 40시간이면 209시간)
+      const monthlyPay = hourly * Math.round((weeklyHours + holidayHours) * 365 / 7 / 12);
       document.getElementById('r-hourly').textContent = fmt(hourly);
       document.getElementById('r-daily').textContent = fmt(dailyPay);
       document.getElementById('r-weekly').textContent = fmt(weeklyPay);
