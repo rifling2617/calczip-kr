@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>종합소득세 계산기 — CalcZip.kr</title>
-  <meta name="description" content="프리랜서·사업자를 위한 2024년 종합소득세 간편 계산기. 과세표준과 세율을 한눈에 확인하세요." />  <style>
+  <meta name="description" content="프리랜서·사업자를 위한 2027년 귀속 종합소득세 간편 계산기. 과세표준과 세율을 한눈에 확인하세요." />  <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
     header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 100; }
@@ -26,11 +26,11 @@
     label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; }
     label .hint { font-weight: 300; color: var(--text-muted); font-size: 12px; margin-left: 4px; }
     .input-wrap { position: relative; }
-    input[type="number"] { width: 100%; padding: 10px 52px 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); background: #fafaf8; outline: none; -moz-appearance: textfield; transition: border-color 0.15s, box-shadow 0.15s; }
+    input[type="number"] { width: 100%; padding: 10px 52px 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); background: var(--input-bg); outline: none; -moz-appearance: textfield; transition: border-color 0.15s, box-shadow 0.15s; }
     input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; }
     input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); background: var(--surface); }
     .input-unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-muted); pointer-events: none; }
-    select { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--text); background: #fafaf8; cursor: pointer; outline: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+    select { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--text); background: var(--input-bg); cursor: pointer; outline: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
     select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
     .calc-btn { width: 100%; margin-top: 24px; padding: 14px; background: var(--accent); color: #fff; border: none; border-radius: 10px; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.15s, transform 0.1s; }
     .calc-btn:hover { background: var(--accent-dark); }
@@ -63,7 +63,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CalcZip.kr" />
   <meta property="og:title" content="종합소득세 계산기 — CalcZip.kr" />
-  <meta property="og:description" content="프리랜서·사업자를 위한 2024년 종합소득세 간편 계산기예요." />
+  <meta property="og:description" content="프리랜서·사업자를 위한 2027년 귀속 종합소득세 간편 계산기예요." />
   <meta property="og:url" content="https://calczip.kr/income-tax/" />
   <meta property="og:image" content="https://calczip.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -72,7 +72,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="종합소득세 계산기 — CalcZip.kr" />
-  <meta name="twitter:description" content="프리랜서·사업자를 위한 2024년 종합소득세 간편 계산기예요." />
+  <meta name="twitter:description" content="프리랜서·사업자를 위한 2027년 귀속 종합소득세 간편 계산기예요." />
   <meta name="twitter:image" content="https://calczip.kr/og-image.png" />
   <script src="/theme.js"></script>
   <script src="/footer.js"></script>
@@ -88,7 +88,7 @@
   <main>
     <p class="page-label">Tax · Income</p>
     <h1>종합소득세 계산기</h1>
-    <p class="page-sub">2024년 기준 · 프리랜서·사업자 종합소득세 간편 계산</p>
+    <p class="page-sub">2027년 귀속 기준 · 프리랜서·사업자 종합소득세 간편 계산</p>
     <div class="layout">
       <div class="card">
         <div class="card-title">입력</div>
@@ -102,10 +102,7 @@
         <div class="field">
           <label>업종 / 필요경비율</label>
           <select id="expense-rate">
-            <option value="0.6">프리랜서 (기준경비율 60%)</option>
-            <option value="0.7">IT·전문직 (70%)</option>
-            <option value="0.5">도소매업 (50%)</option>
-            <option value="0.4">서비스업 (40%)</option>
+            <option value="freelancer">프리랜서 (단순경비율 64.1%)</option>
             <option value="custom">직접 입력</option>
           </select>
         </div>
@@ -122,7 +119,9 @@
             <option value="1">1명 (150만원)</option>
             <option value="2">2명 (300만원)</option>
             <option value="3">3명 (450만원)</option>
-            <option value="4">4명 이상 (600만원)</option>
+            <option value="4">4명 (600만원)</option>
+            <option value="5">5명 (750만원)</option>
+            <option value="6">6명 (900만원)</option>
           </select>
         </div>
         <button class="calc-btn" onclick="calculate()">세금 계산하기</button>
@@ -167,7 +166,7 @@
             <span class="r-value" id="r-final">—</span>
           </div>
           <div class="info-box">
-            ⚠️ 본 계산은 단순화된 추정치예요. 실제 세액은 각종 세액공제, 가산세, 기납부세액 등에 따라 달라질 수 있어요. 정확한 신고는 세무사 상담을 권장해요.
+            ⚠️ 본 계산은 단순화된 추정치예요. 실제 세액은 각종 세액공제, 가산세, 기납부세액 등에 따라 달라질 수 있어요. 정확한 신고는 세무사 상담을 권장해요.<br>프리랜서 경비율은 업종코드 940909의 2025년 귀속 단순경비율(수입 4,000만원까지 64.1%, 초과분 49.7%)이에요. 2027년 귀속 경비율은 아직 고시 전이고, 단순경비율은 수입이 일정 금액 미만일 때만 쓸 수 있어요. 다른 업종은 경비율을 직접 입력해주세요.
           </div>
           <div class="share-row">
             <button class="share-btn" onclick="resetAll()">↺ 다시 계산</button>
@@ -202,11 +201,10 @@
       const gross = parseFloat(document.getElementById('gross-income').value) * 10000 || 0;
       if (!gross) { alert('총수입을 입력해주세요.'); return; }
       const sel = document.getElementById('expense-rate').value;
-      const expenseRate = sel === 'custom'
-        ? (parseFloat(document.getElementById('custom-rate').value) || 0) / 100
-        : parseFloat(sel);
       const deductCount = parseInt(document.getElementById('deduction-count').value);
-      const expense = gross * expenseRate;
+      const expense = sel === 'custom'
+        ? gross * (parseFloat(document.getElementById('custom-rate').value) || 0) / 100
+        : Math.min(gross, 40000000) * 0.641 + Math.max(0, gross - 40000000) * 0.497;
       const income = gross - expense;
       const personalDed = deductCount * 1500000;
       const taxBase = Math.max(0, income - personalDed);

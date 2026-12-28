@@ -19,7 +19,7 @@ h1{font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-.8px;margin-bo
 .field{margin-bottom:20px}
 label{display:block;font-size:13px;font-weight:500;margin-bottom:8px}
 .hint{font-weight:300;color:var(--text-muted);font-size:12px;margin-left:4px}
-input[type=date],input[type=number]{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--text);background:#fafaf8;outline:none;transition:border-color .15s;-moz-appearance:textfield}
+input[type=date],input[type=number]{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--text);background:var(--input-bg);outline:none;transition:border-color .15s;-moz-appearance:textfield}
 input[type=number]{font-family:'DM Mono',monospace;font-size:15px;padding-right:40px}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
 input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
@@ -45,7 +45,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .cal-header{text-align:center;font-size:11px;color:var(--text-muted);padding:4px 0;font-weight:500}
 .cal-day{text-align:center;padding:6px 2px;border-radius:6px;font-size:12px;font-family:'DM Mono',monospace}
 .cal-day.empty{background:none}
-.cal-day.normal{background:#f5f4f0}
+.cal-day.normal{background:var(--bg)}
 .cal-day.period{background:#fce7f3;color:#be185d;font-weight:700}
 .cal-day.fertile{background:#fde68a;color:#92400e;font-weight:700}
 .cal-day.ovulation{background:var(--pink);color:#fff;font-weight:700;border-radius:50%}
